@@ -1,2 +1,14 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#102a43"/><g transform="translate(-17 -12)" fill="white"><path fill-rule="evenodd" d="M22 29h14c11 0 14 11 3 14 13 1 12 16-3 16H22v-1.6l3.5-.7V31.3l-3.5-.7zM31 31v11h3c8 0 8-11 .2-11zM31 44v13h4c9 0 9-13-.5-13z"/>
-<path d="M45 29h12v1.6l-3 .7v21l13-21-3-.7V29h12v1.6l-3.5.7v25.4l3.5.7V59H64v-1.6l3-.7V36L54 57l3 .5V59H45v-1.6l3.5-.7V31.3l-3.5-.7z"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 228" role="img" aria-labelledby="arms-title">
+  <title id="arms-title">Герб Верочкиной Империи</title>
+  <defs>
+    <clipPath id="shield">
+      <path d="M5 4H195V95C195 156 162 198 100 224C38 198 5 156 5 95Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#shield)">
+    <path fill="#ae83ff" d="M0 0H200V118H0Z"/>
+    <path fill="#fe83bf" d="M0 117H200V173H0Z"/>
+    <path fill="#e7b3f9" d="M0 172H200V228H0Z"/>
+    <path fill="#fff" fill-rule="evenodd" transform="translate(30 24) scale(.305)" d="M11 45C29 20 57 33 53 66C49 104 67 135 80 178L113 79C119 57 131 48 155 59C185 73 207 67 234 51C261 8 301-10 331 8C380 39 322 121 263 153C277 184 337 167 377 136L441 80C459 65 468 79 453 102C430 138 386 179 341 202C282 230 211 205 216 133L219 109C197 117 174 114 154 106L99 222C92 237 84 240 66 239C48 239 45 226 39 201L7 106C-1 80-3 62 11 45ZM266 110C289 95 330 51 310 41C296 35 270 74 266 110Z"/>
+  </g>
+</svg>

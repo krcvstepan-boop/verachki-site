@@ -5,7 +5,7 @@ from pathlib import Path
 import json
 import re
 from catalog import NAME, SITE, CHAT, NEWS, nav, docs, stories, photos, intro, rules, ranks
-from icons import mark, icon, seal, favicon
+from icons import mark, icon, favicon
 
 root = Path(__file__).resolve().parents[1]
 src = json.loads((root / '_build/texts.json').read_text(encoding='utf-8'))
@@ -38,7 +38,7 @@ def header(active):
 
 
 footer = f"""<footer><div class="wrap">
-<div class="foot-grid"><div>{brand}<p>Независимое сообщество со своей историей и символикой.</p></div>
+<div class="foot-grid"><div>{brand}<p>Официальный портал независимого сообщества «Верочкина Империя».</p></div>
 <nav aria-label="Разделы в подвале">{menu()}</nav>
 <div class="foot-links">{''.join(f'<a href="{url}">{name} в Telegram{icon("out")}</a>' for name,url in channels)}</div></div>
 <div class="baseline"><span>© {NAME}</span><a href="map.html">Карта сайта</a><a href="#top">Наверх {icon('arrow')}</a></div>
@@ -111,26 +111,26 @@ def telegram():
 shortcuts = [('book','history','История Империи'),('archive','documents','Документы и правила'),
              ('crown','symbols','Символика'),('mail','contacts','Каналы связи')]
 quick = ''.join(f'<a href="{key}.html">{icon(pic)}<span>{name}</span>{arrow}</a>' for pic,key,name in shortcuts)
-add('index', NAME, 'История, документы и жизнь сообщества. Манифест, хроника, архив и каналы связи Верочкиной Империи.', f"""
+add('index', NAME, 'Официальный портал Верочкиной Империи. История сообщества, положения Уложения, архив постановлений, герб и флаг.', f"""
 <section class="hero" id="priyomnaya">
-<img class="landscape" fetchpriority="high" src="{art}river-1680.webp" srcset="{art}river-800.webp 800w, {art}river-1680.webp 1680w" sizes="(max-width: 700px) 115vw, 72vw" width="1680" height="840" alt="">
+<img class="landscape" fetchpriority="high" src="{art}standard-1536.webp" srcset="{art}standard-780.webp 780w, {art}standard-1536.webp 1536w" sizes="(max-width: 700px) 100vw, 61vw" width="1536" height="1024" alt="Флаг Верочкиной Империи на флагштоке">
 <div class="wrap"><div class="eyebrow">Императорская канцелярия</div>
 <h1>Верочкина<br>Империя</h1>
-<p>История, документы и жизнь сообщества</p>
+<p>Официальный портал сообщества</p>
 <div class="actions">{link('about','Об Империи','btn')}<a class="btn outline" href="documents.html">{icon('archive')}Архив документов</a></div></div>
 </section>
 <nav class="quick" aria-label="Быстрые переходы"><div class="wrap">{quick}</div></nav>
 <section class="wrap section" id="hronika">
-<div class="line"><h2>Из хроники</h2>{link('chronicle','Вся хроника')}</div>
+<div class="line"><h2>Хроника</h2>{link('chronicle','Вся хроника')}</div>
 <div class="featured">{story_row('history',True)}<div>{story_row('places')}{story_row('incidents')}</div></div>
 </section>
 <section class="about-band" id="manifest-h"><div class="wrap">
-<div><div class="eyebrow">Об Империи</div><h2>Империя Тишины</h2></div>
-<div><p>{intro} В манифесте её участники рассказывают, почему для них так важны тишина и живое общение.</p>{link('about','Читать манифест')}</div></div></section>
+<div class="state-identity"><a href="symbols.html" aria-label="Герб и флаг Верочкиной Империи"><img src="{art}arms.svg" loading="lazy" width="200" height="228" alt="Герб Верочкиной Империи"></a></div>
+<div><h2>Об Империи</h2><p>{intro}</p><div class="state-links"><a class="more" href="about.html#manifest">Манифест Империи{arrow}</a>{link('symbols','Герб и флаг')}</div></div></div></section>
 <section class="wrap section" id="st-4"><div class="line"><h2>Документы</h2>{link('documents','Весь архив')}</div>{doc_list(False)}</section>
 <section class="explore"><div class="wrap">
-<div id="st-2">{icon('pin')}<h2>История и места</h2><p>Где прозвучали первые клятвы и как заброшенный прицеп стал Святилищем Б.</p>{link('places','Сакральная география')}</div>
-<div id="st-5">{icon('people')}<h2>Устройство сообщества</h2><p>От Наблюдателя до Элиты. Кто участвует в тихих совещаниях и кому доверяют ключи.</p>{link('structure','Иерархия Империи')}<a id="st-3" class="more" href="entropy.html">Энтропия{arrow}</a></div>
+<div id="st-2">{icon('pin')}<h2>История и места</h2><p>Воспоминания участников о первых встречах в Цоколе НБВ и об истории Святилища Б.</p>{link('places','Сакральная география')}</div>
+<div id="st-5">{icon('people')}<h2>Устройство сообщества</h2><p>В Круге приняты три ступени участия. От положения участника зависит его роль в обсуждении общих дел.</p>{link('structure','Ступени участия')}<a id="st-3" class="more" href="entropy.html">Энтропия{arrow}</a></div>
 </div></section>
 <section class="wrap section contact-band" id="colophon"><h2>Империя в Telegram</h2>{telegram()}</section>
 """)
@@ -144,37 +144,44 @@ def items(names, texts):
 
 
 add('about', nav['about'], intro, f"""
-<div class="reading"><p>Участники называют своё сообщество Империей Тишины. В школьных коридорах началась его история, а в Цоколе НБВ, как гласит хроника, прозвучали первые клятвы.</p>
-<p>На портале канцелярии собраны рассказы от первого лица, фотографии и документы. Названия должностей, указы и кодекс относятся к внутренней жизни сообщества.</p>
-<section class="manifest" id="manifest"><div class="eyebrow">Манифест · Титульная грамота</div>
-<h2>Мы строимъ Храмъ посреди цифрового шума</h2>{paragraphs(src['manifest'])}</section>
-<blockquote>{src['motto']}</blockquote></div>""", related=[('history','Хроники разлома'),('places','Сакральная география'),('structure','Устройство сообщества'),('contacts','Каналы связи')])
+<div class="reading"><h2>История и традиции Круга</h2>
+<p>Кругом участники Империи называют своё объединение. Его история началась со школьных знакомств. Встречи проходили в нескольких местах, которые получили собственные названия. В Цоколе НБВ участники дали друг другу первые клятвы.</p>
+<p>В манифесте Империи особое место занимает понятие тишины. В традиции Круга оно означает право человека выбирать собеседников, распоряжаться своим временем и сохранять личную переписку в тайне. В хронике встречается и второе название сообщества — «Империя Тишины».</p>
+<h2>Императорская канцелярия</h2>
+<p>На портале канцелярии опубликованы <a href="chronicle.html">летопись и фотографии</a>, <a href="documents.html">архивные документы</a> и описание <a href="symbols.html">символики Империи</a>. Постановления и названия должностей относятся к внутренней жизни объединения. Сведения об участии в Круге приведены в разделе <a href="structure.html">«Устройство»</a>.</p>
+<section class="manifest" id="manifest"><div class="eyebrow">Титульная грамота</div>
+<h2>Манифест Верочкиной Империи</h2>{paragraphs(src['manifest'])}</section>
+<blockquote>{src['motto']}<cite>Из колофона Империи</cite></blockquote></div>""", related=[('history','Хроники разлома'),('places','Сакральная география'),('structure','Устройство сообщества'),('contacts','Каналы связи')])
 
-add('chronicle', nav['chronicle'], 'История Империи в рассказах участников, заметках и фотографиях.',
+add('chronicle', nav['chronicle'], 'В летописи собраны воспоминания о создании Круга, сведения о местах встреч и фотографии из архива Верочкиной Империи.',
     '<section class="listing"><h2 class="sr">Материалы хроники</h2>' + ''.join(story_row(k) for k in stories) + '</section>')
 story_copy = {
-    'history': f"""<figure>{journal()}<figcaption>Ключи и тетрадь. Иллюстрация к «Хроникам разлома».</figcaption></figure>
-<h2>Тень Архитектора и Великий Холод</h2>{paragraphs(src['history'])}""",
-    'places': f"""<h2>Места силы и забытые руины</h2><h3>Цоколь НБВ</h3><p>{src['places'][0]}</p>
-    <h3>Святилище Б</h3><p>{src['places'][1]}</p>{photo('svyatilishe')}""",
-    'incidents': f"""<h2>Свидетельства по делу</h2><p>Не всё в летописи — победы. Иные листы — о хрупкости.</p>
-    {photo('skoraya')}{photo('golub')}""",
-    'entropy': f"""<h2>Феномен «Галя»</h2>{paragraphs(src['entropy'])}
-    <h3>Тип А: Шумная</h3><p>{src['types'][0]}</p><h3>Тип Б: Латентная</h3><p>{src['types'][1]}</p>"""
+    'history': f"""<figure>{journal()}<figcaption>Иллюстрация к «Хроникам разлома».</figcaption></figure>
+<h2>Первые встречи</h2>{paragraphs(src['history'][:2])}
+<h2>Великий Разлом</h2>{paragraphs(src['history'][2:])}
+<p>Сохранению единства Круга посвящён отдельный раздел <a href="rules.html">Уложения о наказаниях</a>.</p>""",
+    'places': f"""<h2>Цоколь НБВ</h2><p>{src['places'][0]}</p>
+    <h2>Святилище Б</h2><p>{src['places'][1]}</p>{photo('svyatilishe')}""",
+    'incidents': f"""<h2>Санитарный манёвр</h2><p>{src['incidents'][0]}</p>
+    {photo('skoraya')}<h2>Малый гражданин</h2><p>{src['incidents'][1]}</p>{photo('golub')}""",
+    'entropy': f"""{paragraphs(src['entropy'])}
+    <h2>Нарушение порядка беседы</h2><p>{src['types'][0]}</p>
+    <h2>Разногласия внутри Круга</h2><p>{src['types'][1]}</p>
+    <p>Положения о защите достоинства участников и сохранении единства Круга изложены в <a href="rules.html">Уложении о наказаниях</a>.</p>"""
 }
 for key, (title,tag,desc,_) in stories.items():
     label = tag + (' · 2023 год' if key == 'history' else '')
-    add(key,title,desc, f'<div class="reading"><p class="byline">Авторская хроника сообщества</p>{story_copy[key]}</div>',
+    add(key,title,desc, f'<div class="reading">{story_copy[key]}</div>',
         'chronicle',label,[(k,v[0]) for k,v in stories.items() if k != key][:2] + [('about','Манифест')])
 
-add('documents','Архив документов','Постановления, кодекс и правила Верочкиной Империи.', f"""
+add('documents','Архив документов','В архиве представлены постановления и кодекс ЧВК Вер в виде сканов. Уложение о наказаниях опубликовано в текстовой редакции.', f"""
 <div class="filters" role="group" aria-label="Тип документа" hidden>
 <button aria-pressed="true" data-filter="">Все</button><button aria-pressed="false" data-filter="Постановление">Постановления</button>
 <button aria-pressed="false" data-filter="Кодекс">Кодекс</button><button aria-pressed="false" data-filter="Уложение">Уложение</button></div>
 <div class="sr" role="status" id="count"></div>
 {doc_list()}
 <div class="record" data-kind="Уложение">{icon('book')}<div><span class="meta">Уложение · HTML</span>
-<h2>Уложение о наказаниях</h2><p>Четыре правила Круга, от защиты чести до запрета вымогательства.</p></div>
+<h2>Уложение о наказаниях</h2><p>Положения о защите чести, недопустимости насилия, единстве Круга и запрете вымогательства.</p></div>
 {link('rules','Открыть документ')}</div>""")
 
 for key,d in docs.items():
@@ -187,6 +194,7 @@ for key,d in docs.items():
     details = ''.join(f'<div><dt>{k}</dt><dd>{v}</dd></div>' for k,v in meta)
     add(key,d['title'],d['desc'],f"""
 <dl>{details}</dl>
+<div class="reading"><h2>Содержание документа</h2><p>{d['note']}</p></div>
 <section class="scan"><div class="line"><h2>Скан документа</h2>
 <a class="more" href="{path}">Оригинал JPG{icon('out')}</a></div>
 <a class="page" data-zoom href="{path}" aria-label="Увеличить скан документа">
@@ -194,19 +202,31 @@ for key,d in docs.items():
 <img src="{path}" alt="{d['alt']}" width="{w}" height="{h}"></a></section>""",'documents',d['kind'],
         [(k,v['title']) for k,v in docs.items() if k!=key]+[('rules','Уложение о наказаниях')])
 
-add('rules', 'Уложение о наказаниях', 'Кодекс Империи. Четыре правила внутреннего Круга.',
+add('rules', 'Уложение о наказаниях', 'Уложение определяет нормы поведения в Круге и меры, предусмотренные за их нарушение. Ниже приводится изложение четырёх основных положений.',
     f'<div class="reading">{items(rules,src["rules"])}</div>', 'documents','Уложение', [('kodeks',docs['kodeks']['title']),('structure','Иерархия')])
-add('structure','Устройство сообщества','В авторской «Лестнице власти» три ступени. У каждой своё название и свой круг доверия.',
+add('structure','Устройство сообщества','В Верочкиной Империи различают три ступени участия в делах Круга. В летописи этот порядок получил название «Лестница власти».',
     '<ol class="ranks">' + ''.join(f'<li><h2>{name} <small lang="en">{en}</small></h2><p>{p}</p></li>' for (name,en),p in zip(ranks,src['ranks'])) + '</ol>',
-    label='Иерархия', related=[('rules','Уложение о наказаниях'),('entropy','Энтропия'),('symbols','Королевские регалии')])
-add('symbols',nav['symbols'],'Монограмма «ВИ», печать Верочек и гимн сообщества.', f"""
-<div class="emblem"><div>{mark}</div><div><h2>Монограмма «ВИ»</h2><p>Первые буквы названия «Верочкина Империя» образуют знак канцелярии. На сайте его обрамляют две ветви и венец.</p></div></div>
-<div class="emblem"><div>{seal}</div><div><h2>Печать Верочек</h2><p>Так в хронике описаны королевские регалии Империи.</p><p>«{src['places'][3]}»</p><p class="meta">На иллюстрации — графическая версия печати портала.</p></div></div>
-<div class="reading"><h2>Гимн Империи</h2><p>Гимном сообщества стала песня «Mama ŠČ!» группы Let 3.</p><blockquote>«{src['places'][2].split('). ')[1]}»</blockquote></div>""", related=[('about','Манифест'),('structure','Устройство сообщества')])
-add('contacts','Контакты','Читайте новости Империи или заходите в открытый чат для гостей сообщества.',f"""
-{telegram()}<div class="reading"><h2>Другие проекты</h2><p>VeHistory, InstaVER и V massage находятся в разработке.</p></div>""",
+    label='Иерархия', related=[('rules','Уложение о наказаниях'),('entropy','Энтропия'),('symbols','Герб и флаг')])
+def insignia(file, width, height, alt, label):
+    return f"""<a class="insignia" data-zoom href="{art}{file}" aria-label="Увеличить {label}">
+    <img src="{art}{file}" alt="{alt}" width="{width}" height="{height}"><span>{icon('zoom')}</span></a>"""
+
+
+add('symbols',nav['symbols'],'Символы Верочкиной Империи — герб, флаг и гимн. Герб и флаг объединяют три цвета и белый рукописный знак «ve».', f"""
+<section class="emblem" id="arms">
+{insignia('arms.svg',200,228,'Щит в цветах флага с белым рукописным знаком «ve»','герб')}
+<div><h2>Герб Империи</h2><p>Герб имеет форму щита с прямой верхней кромкой и заострённым основанием. Поле щита разделено на фиолетовую, розовую и светло-сиреневую полосы.</p>
+<p>Белый знак «ve» расположен по центру фиолетовой полосы. Его увеличенная форма позволяет различить знак при малом размере герба.</p>
+<a class="more" href="{art}arms.svg" download>Скачать герб в SVG{icon('arrow')}</a></div></section>
+<section class="emblem" id="flag">
+{insignia('flag.webp',1536,1165,'Фиолетовая, розовая и светло-сиреневая полосы с белым знаком вверху справа','флаг')}
+<div><h2>Флаг Империи</h2><p>Верхнюю половину полотнища занимает фиолетовая полоса. Под ней расположены розовая и светло-сиреневая полосы. Белый рукописный знак «ve» находится в верхнем правом углу, у свободного края флага.</p>
+<a class="more" href="{art}flag.webp" download>Скачать флаг в WebP{icon('arrow')}</a></div></section>
+<section class="reading"><h2>Гимн Империи</h2><p>В качестве гимна участники выбрали песню «Mama ŠČ!» группы Let 3. В хронике она упоминается в разделе «Королевские регалии». Завершают запись слова «Звук нашей свободы».</p></section>""", related=[('about','Об Империи'),('structure','Устройство сообщества'),('documents','Архив документов')])
+add('contacts','Контакты','У Верочкиной Империи два открытых канала связи в Telegram. В новостном канале публикуются сообщения сообщества. Для вопросов и общения с участниками открыт публичный чат.',f"""
+{telegram()}<div class="reading"><h2>Другие проекты</h2><p>Проекты VeHistory, InstaVER и V massage находятся в разработке. Сроки их открытия пока не объявлены.</p></div>""",
     related=[('about','Об Империи'),('chronicle','Из хроники')])
-add('search','Поиск по сайту','Поиск по заголовкам, текстам страниц и описаниям документов. Текст внутри сканов не учитывается.',f"""
+add('search','Поиск по сайту','Введите название, дату или фрагмент текста. Поиск охватывает публикации и описания документов. Содержание сканов в поиск не входит.',f"""
 <form action="search.html" role="search" hidden>
 <label for="query">Что найти</label><div class="searchbar"><input id="query" name="q" type="search" maxlength="160" placeholder="Например, Чехов" aria-describedby="message">
 <button type="reset" aria-label="Очистить запрос" hidden>{icon('close')}</button><button class="btn" type="submit">{icon('search')}Найти</button></div>
@@ -277,8 +297,8 @@ for key,(title, description, body, parent) in pages.items():
 <meta property="og:title" content="{escape(meta_title)}">
 <meta property="og:description" content="{escape(description)}">
 <meta property="og:site_name" content="{NAME}"><meta property="og:type" content="{'article' if parent else 'website'}">
-<meta property="og:locale" content="ru_RU"><meta property="og:image" content="{SITE}{art}share.jpg">
-<meta property="og:image:alt" content="Река и сосны на высоком берегу. Иллюстрация к теме тишины.">
+<meta property="og:locale" content="ru_RU"><meta property="og:image" content="{SITE}{art}flag-share.jpg">
+<meta property="og:image:alt" content="Флаг Верочкиной Империи на флагштоке.">
 <meta name="theme-color" content="#102a43"><link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/pt-serif-cyrillic-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{art}portal.css">
@@ -294,6 +314,7 @@ for key,(title, description, body, parent) in pages.items():
     save(key+'.html', document)
 
 save('favicon.svg',favicon)
+save(art+'arms.svg',favicon)
 save(art+'index.js', 'window.portalIndex = '+json.dumps(index, ensure_ascii=False, indent=2)+';')
 save('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
      ''.join(f'  <url><loc>{u}</loc></url>\n' for u in urls) + '</urlset>')

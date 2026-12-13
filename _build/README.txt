@@ -11,12 +11,12 @@ GitHub Pages отдаёт готовые HTML из корня репозитор
 assets/portal/index.js, favicon.svg, robots.txt и sitemap.xml.
 
 catalog.py — разделы, метаданные документов, описания и контакты.
-texts.json — авторские тексты старой главной страницы.
+texts.json — редакционные тексты портала.
 build.py — разметка, общие блоки, сборка поискового индекса и карты сайта.
-icons.py — монограмма, печать и пиктограммы.
+icons.py — векторный герб и пиктограммы.
 assets/portal/portal.css и portal.js — оформление и поведение портала.
 assets/fonts — локальные файлы Fontsource (Golos Text и PT Serif) и лицензии OFL.
-assets/portal — иллюстрации и уменьшенные копии. Оригиналы сканов и снимков в assets.
+assets/portal — герб, флаг, иллюстрации и уменьшенные копии. Оригиналы сканов и снимков в assets.
 Старые адреса с #st-1 … #st-5, #hronika и #colophon обрабатывает portal.js.
 
 network.html, network.js и style.css относятся к отдельному графу.

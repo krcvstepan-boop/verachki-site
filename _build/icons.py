@@ -21,16 +21,18 @@ paths = {
 def icon(key):
     return f'<svg aria-hidden="true" class="icon {key}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="{paths[key]}"/></svg>'
 
-letters = """<path fill-rule="evenodd" d="M22 29h14c11 0 14 11 3 14 13 1 12 16-3 16H22v-1.6l3.5-.7V31.3l-3.5-.7zM31 31v11h3c8 0 8-11 .2-11zM31 44v13h4c9 0 9-13-.5-13z"/>
-<path d="M45 29h12v1.6l-3 .7v21l13-21-3-.7V29h12v1.6l-3.5.7v25.4l3.5.7V59H64v-1.6l3-.7V36L54 57l3 .5V59H45v-1.6l3.5-.7V31.3l-3.5-.7z"/>"""
-branch = """<path fill="none" stroke="currentColor" stroke-width="1.6" d="M56 82Q2 72 14 26"/>
-<path d="M13 34Q8 25 19 15q1 10-6 19M12 46Q3 41 3 29q9 7 9 17M13 45q0-10 9-15-1 10-9 15M16 57Q5 53 3 43q10 3 13 14M17 56q-5-8 3-17 2 11-3 17M23 66Q9 64 6 55q12 2 17 11M24 65q-8-9-2-17 5 10 2 17M34 73q-15 2-21-6 11-1 21 6M35 72Q24 68 26 58q10 7 9 14M45 78Q35 84 23 76q12-2 22 2M46 77q-12-3-12-11 10 3 12 11"/>"""
-mark = f"""<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="mark" viewBox="0 0 98 88" fill="currentColor">
-{letters}{branch}<g transform="translate(98 0) scale(-1 1)">{branch}</g>
-<path d="M34 9l9 7 6-11 6 11 9-7-4 12H38zm4 14h22v2H38zM47 3l2-3 2 3-2 2zM32 7l2-2 2 2-2 2zM62 7l2-2 2 2-2 2zM46 69l3-4 3 4-3 4z"/></svg>"""
-favicon = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="8" fill="#102a43"/><g transform="translate(-17 -12)" fill="white">{letters}</g></svg>'
-seal = f"""<svg role="img" aria-label="Графическая печать Верочкиной Империи" viewBox="0 0 240 240" class="seal" fill="currentColor">
-<defs><path id="ring" d="M120 120m-94 0a94 94 0 1 1 188 0a94 94 0 1 1-188 0"/></defs>
-<g fill="none" stroke="currentColor"><circle cx="120" cy="120" r="115" stroke-width="3"/><circle cx="120" cy="120" r="110"/><circle cx="120" cy="120" r="85" stroke-width="2"/></g>
-<text font-size="12" letter-spacing="1.5"><textPath href="#ring" textLength="583">ВЕРОЧКИНА ИМПЕРІЯ · ИМПЕРАТОРСКАЯ КАНЦЕЛЯРІЯ · ХРАНИТЬ ВѢЧНО ·</textPath></text>
-<g transform="translate(42 50) scale(1.6)">{mark.replace('class="mark"', 'width="98" height="88"')}</g></svg>"""
+mark = '<img class="mark" src="assets/portal/arms.svg" alt="" width="200" height="228">'
+favicon = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 228" role="img" aria-labelledby="arms-title">
+  <title id="arms-title">Герб Верочкиной Империи</title>
+  <defs>
+    <clipPath id="shield">
+      <path d="M5 4H195V95C195 156 162 198 100 224C38 198 5 156 5 95Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#shield)">
+    <path fill="#ae83ff" d="M0 0H200V118H0Z"/>
+    <path fill="#fe83bf" d="M0 117H200V173H0Z"/>
+    <path fill="#e7b3f9" d="M0 172H200V228H0Z"/>
+    <path fill="#fff" fill-rule="evenodd" transform="translate(30 24) scale(.305)" d="M11 45C29 20 57 33 53 66C49 104 67 135 80 178L113 79C119 57 131 48 155 59C185 73 207 67 234 51C261 8 301-10 331 8C380 39 322 121 263 153C277 184 337 167 377 136L441 80C459 65 468 79 453 102C430 138 386 179 341 202C282 230 211 205 216 133L219 109C197 117 174 114 154 106L99 222C92 237 84 240 66 239C48 239 45 226 39 201L7 106C-1 80-3 62 11 45ZM266 110C289 95 330 51 310 41C296 35 270 74 266 110Z"/>
+  </g>
+</svg>"""
