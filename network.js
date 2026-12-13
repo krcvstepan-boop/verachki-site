@@ -150,7 +150,7 @@ async function initGraph() {
         }
         requestAnimationFrame(animate);
     }
-    animate();
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) animate();
 
     // Resize handler
     window.addEventListener('resize', () => {
