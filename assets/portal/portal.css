@@ -84,7 +84,6 @@ img {display:block; max-width:100%; height:auto}
 .wrap {width:min(calc(100% - 2 * var(--edge)),var(--width)); margin-inline:auto}
 .section {padding-block:var(--section)}
 main:focus {outline:0}
-.mark {width:63px; height:auto; flex:none}
 header,footer,.about-band {background:var(--navy); color:white}
 header a,footer a,.about-band a {color:white}
 header a,footer a,.brand,.btn,.story,.more,.quick a,.channels a,.tools a {text-decoration:none}
@@ -92,7 +91,6 @@ header a:hover,footer a:hover,.about-band a:hover {color:#f3dab0}
 .bar,.brand,.bar nav,.tools,.find,#menu-open,.actions,.btn,.more,.line,.story,.quick a,.toolbar,.toolbar button,.channels a,.baseline,.foot-links a,.baseline a,.eyebrow,.crumbs,.record,.searchbar {display:flex; align-items:center}
 .bar {min-height:96px; gap:clamp(20px,2.7vw,48px); justify-content:space-between}
 .brand {gap:13px; font:700 21px/1.18 var(--serif); letter-spacing:-.02em; width:fit-content}
-.brand .mark {color:#e1c58d}
 .brand small {display:block; color:#d5dfe8; margin-top:5px; font:400 13px/1.25 var(--sans); letter-spacing:.02em}
 .bar nav {margin-left:auto; gap:clamp(18px,2vw,34px); align-self:stretch}
 .bar nav a,.tools {font-size:15px; font-weight:500; white-space:nowrap}
@@ -107,8 +105,25 @@ header a:hover,footer a:hover,.about-band a:hover {color:#f3dab0}
 #menu-open {display:none}
 
 /* Front page */
-.hero {position:relative; isolation:isolate; background:#f6f8fa}
-.landscape {position:absolute; inset:auto 0 0 auto; z-index:-1; width:min(73%,1150px); height:100%; object-fit:cover; object-position:right bottom; mix-blend-mode:multiply; mask-image:linear-gradient(to right,transparent 16%,#000 34%)}
+.hero {position:relative; isolation:isolate; background:#f5f7fb; display:grid; align-items:center; min-height:min(37vw,570px)}
+.landscape {position:absolute; inset:0 0 0 auto; z-index:-1; width:min(61%,940px); height:100%; object-fit:cover; object-position:right 10%; mask-image:linear-gradient(to right,transparent 0%,#000 26%)}
+.brand .mark {width:51px; flex:none}
+.state-identity {display:grid; place-items:center}
+.state-identity img {width:170px}
+.state-links {display:flex; gap:12px 32px; flex-wrap:wrap}
+.about-band h2 {margin-bottom:20px}
+blockquote cite {display:block; font:400 15px/1.5 var(--sans); color:var(--muted); margin-top:12px}
+.reading + .scan {margin-top:42px}
+.insignia {display:grid; place-items:center; background:#f5f7fb; position:relative; padding:24px; min-height:235px; cursor:zoom-in}
+.insignia span {position:absolute; right:8px; bottom:8px; display:grid; place-items:center; padding:5px; background:white; border-radius:3px}
+#arms .insignia img {width:145px}
+#flag .insignia img {width:100%}
+.emblem .more {margin-top:12px}
+.emblem .more svg {transform:rotate(90deg)}
+.story .plate img.mark {width:32%; aspect-ratio:auto; object-fit:contain; height:auto}
+@media (min-width:1700px) {
+  .landscape {right:calc((100vw - 1700px) / 2); mask-image:linear-gradient(to right,transparent,#000 23%,#000 96%,transparent)}
+}
 .hero .wrap {padding-block:clamp(54px,4.9vw,80px) clamp(58px,5.25vw,88px)}
 .eyebrow,.tag {font:600 13px/1.45 var(--sans); color:var(--wine); letter-spacing:.125em; text-transform:uppercase}
 .eyebrow {gap:15px}
@@ -137,7 +152,7 @@ header a:hover,footer a:hover,.about-band a:hover {color:#f3dab0}
 .story {gap:26px; align-items:flex-start; color:inherit}
 .story img,.plate {width:35%; aspect-ratio:1.32; object-fit:cover; background:var(--pale)}
 .plate {display:grid; place-items:center; flex:none; color:var(--wine)}
-.plate .mark {width:48%}
+.plate .mark {width:36%}
 .story>div:not(.plate) {flex:1}
 .story .tag {display:block; font-size:12px; margin-bottom:10px}
 .story p,.record p,.explore p {color:var(--muted); font-size:16px; line-height:1.55; margin-top:10px}
@@ -148,8 +163,6 @@ header a:hover,footer a:hover,.about-band a:hover {color:#f3dab0}
 .primary h3 {font-size:32px}
 .featured .story .arrow {display:none}
 .about-band .wrap,.explore .wrap,.contact-band {display:grid; grid-template-columns:4fr 6fr; gap:50px; padding-block:var(--section)}
-.about-band .eyebrow {color:#ebd1a1; margin-bottom:20px}
-.about-band .eyebrow::before {background:#ebd1a1}
 .about-band h2,.about-band .more {color:white}
 .about-band p {font-size:20px; line-height:1.6; max-width:59ch}
 .about-band .more {margin-top:14px}
@@ -229,9 +242,7 @@ dd {font-size:16px; font-weight:500; margin-top:4px}
 .ranks li::before {position:absolute; left:0; content:counter(ranks,upper-roman); font:400 32px var(--serif); color:var(--wine)}
 .ranks h2 {margin-top:0}
 .ranks small {font:400 16px var(--sans); letter-spacing:0; color:var(--muted); margin-left:.4em}
-.emblem {display:grid; grid-template-columns:30% 1fr; align-items:center; gap:28px; border-block-start:var(--border); padding:26px 0}
-.emblem .mark,.seal {display:block; width:100%; color:var(--wine)}
-.emblem .mark {width:80%; margin:auto; color:var(--navy)}
+.emblem {display:grid; grid-template-columns:36% 1fr; align-items:center; gap:28px; border-block-start:var(--border); padding:26px 0}
 .emblem p {margin-top:10px}
 .map {display:grid; grid-template-columns:repeat(3,1fr); gap:28px; margin-bottom:30px}
 .map section {border-top:var(--border); padding-top:20px}
@@ -281,14 +292,12 @@ form label {display:block; font-size:16px; font-weight:600; margin-bottom:8px}
   .featured {grid-template-columns:1fr 1fr}
   .featured .story:not(.primary) {gap:16px}
   .featured .story:not(.primary) img {width:31%; aspect-ratio:1}
-  .hero .landscape {width:69%; mask-image:linear-gradient(to right, transparent 15%,#000 39%)}
   .contact-band {grid-template-columns:1fr 2fr}
 }
 @media (max-width:1040px) {
   :root {--edge:32px}
   .bar {min-height:80px}
   .brand {font-size:20px}
-  .brand .mark {width:55px}
   .bar:has(#menu-open:not([hidden])) nav {display:none}
   #menu-open:not([hidden]) {display:flex}
   .bar:has(#menu-open[hidden]) {flex-wrap:wrap; padding-block:14px}
@@ -301,7 +310,8 @@ form label {display:block; font-size:16px; font-weight:600; margin-bottom:8px}
   .quick a:nth-child(odd) {border-left:0; padding-left:0}
   .quick a:nth-child(even) {padding-right:0}
   .quick a:nth-last-child(-n+2) {border-top:var(--border)}
-  .hero .landscape {width:65%; object-position:85% bottom; mask-image:linear-gradient(to right,transparent 11%,#000 50%)}
+  .brand .mark {width:43px}
+  .landscape {width:62%; mask-image:linear-gradient(to right,transparent,#000 20%)}
   .hero h1 {font-size:58px}
   .hero p {max-width:310px; font-size:20px; text-wrap:balance}
   .hero .actions {gap:10px}
@@ -314,7 +324,8 @@ form label {display:block; font-size:16px; font-weight:600; margin-bottom:8px}
   .foot-grid {grid-template-columns:1fr 1fr; gap:30px}
   .foot-links {grid-column:span 2; display:flex; gap:32px}
   .map {grid-template-columns:repeat(2,1fr)}
-  .contact-band,.about-band .wrap {grid-template-columns:1fr; gap:22px}
+  .contact-band {grid-template-columns:1fr; gap:22px}
+  .about-band .wrap {grid-template-columns:1fr 2.5fr; gap:26px}
   .channels {gap:16px}
   .inner .channels {grid-template-columns:1fr; gap:0}
   .inner .channels a+a {border-top:0}
@@ -326,10 +337,14 @@ form label {display:block; font-size:16px; font-weight:600; margin-bottom:8px}
   .inner .record {display:grid; grid-template-columns:80px 1fr; gap:10px 22px}
   .inner .record>img,.inner .record>svg {grid-row:span 2; align-self:start}
   .inner .record .more {margin:0; grid-column:2}
-  .hero .landscape {width:60%; height:86%; mask-image:linear-gradient(to right,transparent 14%,#000 50%)}
-  .hero h1 {font-size:54px}
+  .hero {min-height:0}
+  .landscape {width:57%; object-position:70% center; mask-image:linear-gradient(to right,transparent,#000 18%)}
+  .hero p {font-size:18px; max-width:330px}
+  .hero .actions {margin-top:24px}
+  .hero .actions svg {display:none}
+  .hero h1 {font-size:50px}
   .hero .btn {font-size:15px}
-  .hero .wrap {padding-block:46px}
+  .hero .wrap {padding-block:36px}
   .primary h3 {font-size:27px}
   .featured {gap:26px}
 }
@@ -339,12 +354,18 @@ form label {display:block; font-size:16px; font-weight:600; margin-bottom:8px}
   .bar {min-height:72px; gap:8px}
   .brand {font-size:17px; gap:8px}
   .brand small {font-size:11px; margin-top:3px; letter-spacing:0}
-  .brand .mark {width:44px}
   .tools {gap:2px; font-size:14px}
   #menu-open {gap:6px}
+  .brand .mark {width:36px}
   .hero {display:flex; flex-direction:column-reverse}
+  .hero .landscape {width:100%; position:static; height:auto; margin:22px 0 0; transform:none; mask-image:none}
+  .about-band .wrap {grid-template-columns:1fr}
+  .state-identity {justify-content:start}
+  .state-identity img {width:96px}
+  .state-links {gap:0 16px}
+  .insignia {min-height:0}
+  .story .plate img.mark {width:25%}
   .hero .wrap {padding:36px 0 0}
-  .hero .landscape {width:100%; height:auto; position:relative; mask-image:none; object-fit:contain; margin-top:-12px}
   .hero h1 {font-size:clamp(41px,10.8vw,56px); margin-block:15px; line-height:1.04}
   .hero p {font-size:18px; max-width:100%; text-wrap:balance}
   .eyebrow {font-size:11px; gap:10px; letter-spacing:.1em}
@@ -352,6 +373,7 @@ form label {display:block; font-size:16px; font-weight:600; margin-bottom:8px}
   .actions {gap:10px; margin-top:24px}
   .hero .btn {min-height:48px; font-size:14px; padding:10px 13px; gap:8px}
   .hero .actions {position:relative; z-index:1}
+  .hero .actions svg {display:block}
   .quick .wrap {padding:0}
   .quick a {font-size:15px; gap:10px; min-height:78px; padding:14px}
   .quick a>svg:first-child {width:27px; height:27px}
@@ -395,7 +417,6 @@ form label {display:block; font-size:16px; font-weight:600; margin-bottom:8px}
   .page {padding:12px; gap:12px}
   .scan .line {align-items:start; flex-wrap:wrap; gap:4px}
   .emblem {grid-template-columns:1fr; gap:22px}
-  .emblem>div:first-child {max-width:210px; justify-self:center; width:100%}
   .ranks li {padding-left:42px}
   .ranks li::before {font-size:24px}
   .ranks small {display:block; margin:6px 0}
@@ -407,34 +428,34 @@ form label {display:block; font-size:16px; font-weight:600; margin-bottom:8px}
 }
 @media (max-width:480px) {
   :root {--edge:16px}
-  .hero p {max-width:285px}
-  .hero .landscape {margin-top:17px; width:100%}
+  .hero p {max-width:100%}
   .hero .actions {gap:8px}
   .hero .actions .btn {flex:auto}
   .filters {display:grid; grid-template-columns:1fr 1.25fr}
   .hero .btn {padding-inline:11px}
   .quick a {font-size:14px}
-  .line h2 {font-size:27px}
+  .line h2 {font-size:26px}
+  #hronika .line {flex-wrap:wrap}
   .line .more {font-size:14px; gap:4px}
   .featured .story:not(.primary) p {display:none}
   .brand small {font-size:10px}
   .bar .brand {font-size:16px}
 }
 @media (max-width:380px) {
-  .bar .brand .mark {width:37px}
   .bar .brand {gap:5px; font-size:15px}
   .hero .btn {padding-inline:9px; gap:6px}
-  .hero .outline svg {display:none}
+  .hero .actions .outline svg {display:none}
   .quick a {padding-inline:10px; gap:8px; font-size:13px}
   .quick a>svg:first-child {width:23px}
+  .bar .brand .mark {width:30px}
   .hero h1 {font-size:39px}
   .tools {gap:0}
   .bar {gap:3px}
 }
 @media (max-width:345px) {
-  .brand small,.hero .btn .arrow {display:none}
+  .brand small,.hero .actions .btn .arrow {display:none}
   .bar .brand {font-size:14px}
-  .bar .brand .mark {width:32px}
+  .bar .brand .mark {width:26px}
   .hero .btn {font-size:13px}
   .line {flex-wrap:wrap}
 }

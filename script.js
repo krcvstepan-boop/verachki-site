@@ -6,7 +6,7 @@
         const PROFILES_COLLECTION_ID = 'profiles';
         const STORAGE_ID = '696363f30004cb97e6a1';
         const ADMIN_EMAIL = "kraacovstepa@gmail.com";
-        const SECRET_CODE = "GLEB2023";
+        const INVITE_DIGEST = "8f16bc540a20a22b2f3656a247c631ca1b94ababcc2edb40fa6081346e344525";
 
         // APPWRITE SETUP
         const { Client, Account, Databases, Storage, ID, Query } = Appwrite;
@@ -246,7 +246,10 @@
                     await account.createEmailPasswordSession(email, pass);
                     location.reload();
                 } else {
-                    if(document.getElementById('invite-code').value !== SECRET_CODE) throw new Error("Неверный код доступа");
+                    const invite = new TextEncoder().encode(document.getElementById('invite-code').value);
+                    const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', invite));
+                    const hex = Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('');
+                    if (hex !== INVITE_DIGEST) throw new Error("Неверный код доступа");
                     const name = document.getElementById('reg-name').value;
                     await account.create(ID.unique(), email, pass, name);
                     await account.createEmailPasswordSession(email, pass);
